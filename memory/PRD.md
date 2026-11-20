@@ -59,3 +59,9 @@ Admin: admin@mastermaq.com / mastermaq@2026 (Mongo local).
 - 2026-11: BrandPage redesenhada no estilo da página VRF (hero branco, logo sem caixa, linha atendida, stats, defeitos em grade,
   processo 01/02/03, CTA escuro com SchedulingModal, faixa de logos). Mi: fallback Ollama Cloud (`_ollama_stream`,
   OLLAMA_BASE_URL/OLLAMA_MODEL=gpt-oss:120b/OLLAMA_API_KEY) quando a Universal Key falha (sem análise de foto no fallback).
+- 2026-11: PRERENDER SEO: `yarn build` = craco build && node scripts/prerender.js (SSR com @babel/register@7 + StaticRouter,
+  AppShell exportado em App.js, getSeo/canonicalUrl em RouteSEO). Gera build/<rota>.html (36 rotas) com title/description/
+  canonical/og por URL, remove SVG/data-testid/opacity:0, gera sitemap.xml (34 URLs indexáveis) e injeta
+  google-site-verification se REACT_APP_GOOGLE_SITE_VERIFICATION estiver definido. /servicos/vrf-hisense -> /vrf-hisense.
+  slug ar-condicionado-portatil sem acento. Seção ServiceSeoText (+250 palavras) em cada serviço. Footer com nav de marcas.
+  Páginas de marca: seção de produtos com imagem abaixo da hero + FAQ com JSON-LD FAQPage.

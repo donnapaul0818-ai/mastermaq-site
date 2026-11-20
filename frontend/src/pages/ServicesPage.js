@@ -1,9 +1,9 @@
 import { useState, useRef } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import SchedulingModal from '@/components/SchedulingModal';
-import VRFHisensePage from '@/pages/VRFHisensePage';
+import { ServiceSeoText } from '@/components/ServiceSeoText';
 import { ArrowRight, Snowflake, Wind, Shirt, Droplets, Cog, AirVent, Server, Thermometer, Fan, Flame, ChevronRight, ChevronLeft, Utensils, ChefHat, Microwave, Refrigerator, IceCream, Beer } from 'lucide-react';
 
 const ICON_MAP = {
@@ -129,7 +129,7 @@ const PRODUCT_GALLERY = {
     { brand: "Panasonic", image: "/images/ar-condicionado-split/panasonic.png", logo: "/images/assets/panasonic-logo.png" },
     { brand: "Samsung", image: "/images/ar-condicionado-split/samsung.png", logo: "/images/assets/samsung-logo.png" },
   ],
-  "ar-condicionado-portátil": [
+  "ar-condicionado-portatil": [
     { brand: "Consul", image: "/images/ar-condicionado-portatil/consul.png", logo: "/images/assets/consul-logo.png" },
     { brand: "Electrolux", image: "/images/ar-condicionado-portatil/electrolux.png", logo: "/images/assets/electrolux-logo.png" },
     { brand: "Hisense", image: "/images/ar-condicionado-portatil/hisense.png", logo: "/images/assets/hisense-logo.png" },
@@ -177,13 +177,13 @@ const PRODUCT_GALLERY = {
   ],
 };
 
-const SERVICES = [
+export const SERVICES = [
   { slug: "geladeiras", name: "Geladeiras", icon: "Snowflake", image: "/images/geladeiras/samsung.png", desc: "Conserto e manutenção de geladeiras de todas as marcas. Diagnóstico preciso, peças direto do fabricante e garantia de 90 dias.", problems: ["Não está gelando", "Faz barulho excessivo", "Vazamento de água", "Formação de gelo excessiva", "Não liga", "Outros"] },
   { slug: "ar-condicionado-split", name: "Ar Condicionado Split", icon: "Wind", image: "/images/ar-condicionado-split/samsung.png", desc: "Instalação, manutenção e conserto de ar condicionado split. Limpeza, troca de filtro e recarga de gas.", problems: ["Não liga", "Não gela", "Vazamento de água", "Ruído excessivo"] },
   { slug: "lava-e-seca", name: "Lava e Seca", icon: "Shirt", image: "/images/lava-e-seca/lg.png", desc: "Reparo especializado em lava e seca. Problemas elétricos, mecânicos e de programacão.", problems: ["Não liga", "Não centrifuga", "Não seca", "Vazamento de água", "Ruídos estranhos", "Erro no painel", "Passagem direta de água"] },
   { slug: "lavadoras", name: "Lavadoras", icon: "Droplets", image: "/images/lavadoras/samsung.png", desc: "Manutencão e conserto de lavadoras. Atendemos todas as marcas com técnicos especializados.", problems: ["Não liga", "Não enche de água", "Não drena", "Não centrifuga", "Vibra demais", "Erro no painel", "Não para de encher", "Barulho excessivo"] },
   { slug: "lava-loucas", name: "Lava Louças", icon: "Utensils", image: "/images/lava-loucas/brastemp.png", desc: "Conserto e manutenção de lava-louças de embutir e de bancada. Atendemos todas as marcas.", problems: ["Não lava direito", "Não enche água", "Não drena", "Vazamento", "Erro no painel"] },
-  { slug: "ar-condicionado-portátil", name: "Ar Condicionado Portátil", icon: "AirVent", image: "/images/ar-condicionado-portatil/electrolux.png", desc: "Conserto de ar condicionado portátil de todas as marcas.", problems: ["Não gela", "Barulho excessivo", "Vazamento de água", "Desliga sozinho", "Apenas ventila", "Não liga"] },
+  { slug: "ar-condicionado-portatil", name: "Ar Condicionado Portátil", icon: "AirVent", image: "/images/ar-condicionado-portatil/electrolux.png", desc: "Conserto de ar condicionado portátil de todas as marcas.", problems: ["Não gela", "Barulho excessivo", "Vazamento de água", "Desliga sozinho", "Apenas ventila", "Não liga"] },
   { slug: "trituradores", name: "Trituradores", icon: "Cog", image: "/images/trituradores/franke.png", desc: "Reparo e instalação de trituradores de alimentos. Serviço rápido e garantido.", problems: ["Travado", "Faz barulho", "Não liga"] },
   { slug: "vrf-hisense", name: "VRF Hisense", icon: "Server", image: "/images/vrf/vrf-hero-product.png", desc: "Serviço autorizado Hisense para sistemas VRF. Instalação e manutenção especializada.", problems: ["Falha no sistema", "Não refrigera"] },
   { slug: "freezers", name: "Freezers", icon: "Thermometer", image: "/images/freezers/electrolux.png", desc: "Conserto de freezers verticais e horizontais. Todas as marcas e capacidades.", problems: ["Não congela", "Forma gelo excessivo", "Motor não desliga", "Barulho excessivo"] },
@@ -330,6 +330,8 @@ function ServiceDetail({ service }) {
         </div>
       </section>
 
+      <ServiceSeoText service={service} brands={gallery.map((g) => g.brand)} />
+
       <SchedulingModal open={modalOpen} onClose={() => setModalOpen(false)} equipment={{ id: service.slug, name: service.name, icon: service.icon }} />
     </div>
   );
@@ -341,7 +343,7 @@ export default function ServicesPage() {
   const [selectedEq, setSelectedEq] = useState(null);
 
   // Dedicated VRF page
-  if (slug === 'vrf-hisense') return <VRFHisensePage />;
+  if (slug === 'vrf-hisense') return <Navigate to="/vrf-hisense" replace />;
 
   const service = slug ? SERVICES.find(s => s.slug === slug) : null;
 
@@ -369,7 +371,7 @@ export default function ServicesPage() {
               const IconComp = ICON_MAP[s.icon];
               return (
                 <motion.div key={s.slug} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={{ ...fadeUp, visible: { ...fadeUp.visible, transition: { delay: i * 0.05 } } }}>
-                  <Link to={`/servicos/${s.slug}`} className="block bg-white border border-slate-200 hover:-translate-y-1 hover:shadow-[0_16px_32px_-8px_rgba(0,0,0,0.1)] hover:border-blue-500/30 transition-all duration-400 group overflow-hidden" data-testid={`service-card-${s.slug}`}>
+                  <Link to={s.slug === 'vrf-hisense' ? '/vrf-hisense' : `/servicos/${s.slug}`} className="block bg-white border border-slate-200 hover:-translate-y-1 hover:shadow-[0_16px_32px_-8px_rgba(0,0,0,0.1)] hover:border-blue-500/30 transition-all duration-400 group overflow-hidden" data-testid={`service-card-${s.slug}`}>
                     <div className="h-44 bg-slate-50 flex items-center justify-center relative overflow-hidden">
                       {s.image ? (
                         <img src={s.image} alt={s.name} className="max-h-[140px] max-w-[140px] object-contain group-hover:scale-110 transition-transform duration-500" />

@@ -17,7 +17,7 @@ export const BrandProducts = ({ b }) => (
           <div key={p.name} className="bg-white border border-slate-200 hover:border-slate-300 hover:shadow-md transition-[box-shadow,border-color] duration-300 group" data-testid={`brand-product-${i}`}>
             <h3 className="font-heading font-semibold text-sm text-slate-900 px-5 pt-5">{p.name}</h3>
             <div className="h-[160px] sm:h-[190px] flex items-center justify-center p-5">
-              <img src={p.img} alt={`${p.name} ${b.name}`} loading="lazy" width="200" height="160" className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500" />
+              <img src={p.img} alt={`${p.name} ${b.name}`} loading="lazy" width="200" height="160" className="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500" />
             </div>
           </div>
         ))}

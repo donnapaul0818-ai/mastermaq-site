@@ -54,12 +54,12 @@ function AppRoutes() {
   );
 }
 
-function App() {
+export function AppShell({ Router = BrowserRouter, routerProps = {} }) {
   // REMINDER: DO NOT HARDCODE THE URL, OR ADD ANY FALLBACKS OR REDIRECT URLS, THIS BREAKS THE AUTH
   const googleClientId = process.env.REACT_APP_GOOGLE_CLIENT_ID || '';
   return (
     <GoogleOAuthProvider clientId={googleClientId}>
-      <BrowserRouter>
+      <Router {...routerProps}>
         <AuthProvider>
           <ScrollToTop />
           <RouteSEO />
@@ -73,9 +73,13 @@ function App() {
           </div>
           <Toaster position="top-right" richColors />
         </AuthProvider>
-      </BrowserRouter>
+      </Router>
     </GoogleOAuthProvider>
   );
+}
+
+function App() {
+  return <AppShell />;
 }
 
 export default App;

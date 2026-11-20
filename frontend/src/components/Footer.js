@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { BRAND_PAGES } from '@/data/brandPages';
 import { Phone, Mail, MapPin, Clock, Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
 
 const SOCIALS = [
@@ -87,6 +88,15 @@ export default function Footer() {
           ))}
         </div>
       </div>
+
+      <nav aria-label="Marcas atendidas" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10" data-testid="footer-brands-nav">
+        <h4 className="font-heading font-semibold text-[11px] uppercase tracking-[0.2em] text-slate-900 mb-4">Marcas</h4>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          {BRAND_PAGES.map((b) => (
+            <li key={b.slug}><Link to={`/autorizada/${b.slug}`} className="text-sm text-slate-500 hover:text-blue-600 transition-colors duration-200">{b.label}</Link></li>
+          ))}
+        </ul>
+      </nav>
 
       {/* Bottom Bar */}
       <div className="border-t border-slate-100">

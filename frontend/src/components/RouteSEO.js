@@ -1,10 +1,11 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { findBrandPage } from "@/data/brandPages";
+import { SERVICES } from "@/pages/ServicesPage";
 
-const SITE_URL = "https://mastermaqassistencia.com.br";
-const SITE_NAME = "Mastermaq Assistência Técnica";
-const DEFAULT_IMAGE = `${SITE_URL}/icons/icon-512.png`;
+export const SITE_URL = "https://mastermaqassistencia.com.br";
+export const SITE_NAME = "Mastermaq Assistência Técnica";
+export const DEFAULT_IMAGE = `${SITE_URL}/icons/icon-512.png`;
 
 const BASE_KEYWORDS =
   "assistência técnica, conserto de eletrodomésticos, Belo Horizonte, BH, Mastermaq, autorizada, geladeira, lava e seca, lavadora, ar condicionado split, ar condicionado portátil, VRF Hisense, freezer, coifa, cooktop, triturador, lava-louças, forno elétrico, micro-ondas, frigobar, cervejeira, máquina de gelo, autorizada Viking, autorizada Daikin, autorizada Elettromec, autorizada Tecno, conserto cooktop Invisacook";
@@ -31,12 +32,24 @@ const SEO_MAP = [
   },
   {
     match: (p) => p === "/vrf-hisense" || p === "/servicos/vrf-hisense",
+    canonical: "/vrf-hisense",
     title: "VRF Hisense — Instalação e Manutenção Autorizada | Mastermaq BH",
     description:
       "Especialistas em sistemas VRF Hisense em Belo Horizonte. Projeto, instalação e manutenção autorizada com técnicos homologados e peças originais.",
     keywords:
       "VRF Hisense, ar condicionado VRF, climatização, instalação VRF, manutenção VRF, Hisense autorizada, " +
       BASE_KEYWORDS,
+  },
+  {
+    match: (p) => p.startsWith("/servicos/") && !!SERVICES.find((s) => s.slug === p.split("/")[2]),
+    dynamic: (p) => {
+      const s = SERVICES.find((x) => x.slug === p.split("/")[2]);
+      return {
+        title: `Conserto de ${s.name} em BH | Mastermaq Assistência Técnica`,
+        description: `${s.desc} Atendimento em Belo Horizonte e região com peças originais e 90 dias de garantia.`.slice(0, 300),
+        keywords: `conserto de ${s.name.toLowerCase()} BH, assistência técnica ${s.name.toLowerCase()} Belo Horizonte, ` + BASE_KEYWORDS,
+      };
+    },
   },
   {
     match: (p) => p.startsWith("/servicos"),
@@ -96,6 +109,13 @@ const DEFAULT_SEO = {
   keywords: BASE_KEYWORDS,
 };
 
+export function getSeo(pathname) {
+  const hit = SEO_MAP.find((c) => c.match(pathname));
+  return hit ? (hit.dynamic ? hit.dynamic(pathname) : hit) : DEFAULT_SEO;
+}
+
+export const canonicalUrl = (pathname, cfg) => `${SITE_URL}${cfg.canonical || (pathname === "/" ? "/" : pathname.replace(/\/$/, ""))}`;
+
 function upsertMeta(attr, key, content) {
   if (content == null) return;
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -121,9 +141,8 @@ export default function RouteSEO() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const hit = SEO_MAP.find((c) => c.match(pathname));
-    const cfg = hit ? (hit.dynamic ? hit.dynamic(pathname) : hit) : DEFAULT_SEO;
-    const url = `${SITE_URL}${pathname === "/" ? "" : pathname}`;
+    const cfg = getSeo(pathname);
+    const url = canonicalUrl(pathname, cfg);
 
     // Title
     document.title = cfg.title;

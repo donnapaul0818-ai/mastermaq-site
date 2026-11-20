@@ -6,6 +6,8 @@ Allow: /
 Disallow: /minha-conta
 Disallow: /login
 Disallow: /cadastro
+Disallow: /pagamento
+Disallow: /api/
 
 # AI crawlers
 User-agent: GPTBot
