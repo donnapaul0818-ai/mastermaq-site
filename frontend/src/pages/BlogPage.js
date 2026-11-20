@@ -4,13 +4,15 @@ import { motion } from 'framer-motion';
 import { Calendar, ArrowRight, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import API from '@/lib/api';
+import { PRELOAD } from '@/data/preload';
+import { BlogSeoText } from '@/components/SeoTextBlocks';
 
 const fadeUp = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } };
 
 export default function BlogPage() {
-  const [articles, setArticles] = useState([]);
+  const [articles, setArticles] = useState(PRELOAD.blog || []);
   const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!PRELOAD.blog);
 
   useEffect(() => {
     API.get('/blog').then(({ data }) => setArticles(data)).catch(() => {}).finally(() => setLoading(false));
@@ -84,6 +86,8 @@ export default function BlogPage() {
           )}
         </div>
       </section>
+
+      <BlogSeoText />
     </div>
   );
 }

@@ -3,17 +3,24 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Calendar, User, ChevronRight, ArrowLeft } from 'lucide-react';
 import API from '@/lib/api';
+import { PRELOAD } from '@/data/preload';
+import { ArticleHelpText } from '@/components/SeoTextBlocks';
+import { applySeo } from '@/components/RouteSEO';
 
 const fadeUp = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } };
 
 export default function BlogArticlePage() {
   const { slug } = useParams();
-  const [article, setArticle] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [article, setArticle] = useState(PRELOAD.articles[slug] || null);
+  const [loading, setLoading] = useState(!PRELOAD.articles[slug]);
 
   useEffect(() => {
-    API.get(`/blog/${slug}`).then(({ data }) => setArticle(data)).catch(() => {}).finally(() => setLoading(false));
+    API.get(`/blog/${slug}`).then(({ data }) => { PRELOAD.articles[slug] = data; setArticle(data); }).catch(() => {}).finally(() => setLoading(false));
   }, [slug]);
+
+  useEffect(() => {
+    if (article) applySeo(`/blog/${slug}`);
+  }, [article, slug]);
 
   if (loading) return <div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
   if (!article) return <div className="min-h-screen flex items-center justify-center"><p className="text-slate-500">Artigo não encontrado.</p></div>;
@@ -46,6 +53,7 @@ export default function BlogArticlePage() {
             {article.content}
           </div>
         </motion.article>
+        <ArticleHelpText />
       </div>
     </div>
   );

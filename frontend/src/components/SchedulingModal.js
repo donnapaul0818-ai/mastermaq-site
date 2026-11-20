@@ -82,7 +82,7 @@ function matchWarrantyContact(brand) {
   return null;
 }
 
-export default function SchedulingModal({ open, onClose, equipment }) {
+export default function SchedulingModal({ open, onClose, equipment, presetBrand }) {
   const { user } = useAuth();
   // 'product' = seletor de produto; 0 marca; 1 serviço; 2 detalhes; 3 confirmação
   const [step, setStep] = useState(equipment ? 0 : 'product');
@@ -103,8 +103,9 @@ export default function SchedulingModal({ open, onClose, equipment }) {
     if (open) {
       setEquip(equipment || null);
       setStep(equipment ? 0 : 'product');
+      if (presetBrand) setBrand(presetBrand);
     }
-  }, [open, equipment]);
+  }, [open, equipment, presetBrand]);
 
   const reset = useCallback(() => {
     setStep(equipment ? 0 : 'product');
@@ -122,14 +123,15 @@ export default function SchedulingModal({ open, onClose, equipment }) {
 
   const handleClose = () => { reset(); onClose(); };
 
-  const selectProduct = (p) => { setEquip(p); setStep(0); };
+  const afterProduct = presetBrand ? 1 : 0;
+  const selectProduct = (p) => { setEquip(p); setStep(afterProduct); };
 
   const confirmOtherProduct = () => {
     const value = otherProductInput.trim();
     if (value.length < 2) { toast.error('Informe o nome do produto'); return; }
     setEquip({ id: value, name: value, custom: true });
     setOtherProductMode(false);
-    setStep(0);
+    setStep(afterProduct);
   };
 
   const confirmOtherBrand = () => {

@@ -235,7 +235,7 @@ export default function BrandPage() {
       </article>
       <FinalCta b={b} onCta={open} />
       <OtherBrands current={b.slug} />
-      <SchedulingModal open={modalOpen} onClose={() => setModalOpen(false)} />
+      <SchedulingModal open={modalOpen} onClose={() => setModalOpen(false)} presetBrand={b.name} />
     </div>
   );
 }

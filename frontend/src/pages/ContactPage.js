@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
 import API from '@/lib/api';
+import { ContactSeoText } from '@/components/SeoTextBlocks';
 
 const fadeUp = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } };
 
@@ -123,6 +124,8 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <ContactSeoText />
     </div>
   );
 }

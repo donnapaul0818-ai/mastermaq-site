@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { findBrandPage } from "@/data/brandPages";
 import { SERVICES } from "@/pages/ServicesPage";
+import { PRELOAD } from "@/data/preload";
 
 export const SITE_URL = "https://mastermaqassistencia.com.br";
 export const SITE_NAME = "Mastermaq Assistência Técnica";
@@ -73,6 +74,17 @@ const SEO_MAP = [
     keywords: "contato Mastermaq, telefone assistência técnica BH, orçamento conserto, " + BASE_KEYWORDS,
   },
   {
+    match: (p) => p.startsWith("/blog/") && !!PRELOAD.articles[p.split("/")[2]],
+    dynamic: (p) => {
+      const a = PRELOAD.articles[p.split("/")[2]];
+      return {
+        title: `${a.title} | Blog Mastermaq`,
+        description: (a.summary || a.content || "").replace(/\*\*/g, "").slice(0, 160),
+        keywords: `${(a.category || "dicas").toLowerCase()}, blog assistência técnica, ` + BASE_KEYWORDS,
+      };
+    },
+  },
+  {
     match: (p) => p.startsWith("/blog"),
     title: "Blog — Dicas de Manutenção de Eletrodomésticos | Mastermaq",
     description:
@@ -137,10 +149,7 @@ function upsertLink(rel, href) {
   el.setAttribute("href", href);
 }
 
-export default function RouteSEO() {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
+export function applySeo(pathname) {
     const cfg = getSeo(pathname);
     const url = canonicalUrl(pathname, cfg);
 
@@ -170,7 +179,10 @@ export default function RouteSEO() {
     upsertMeta("name", "twitter:title", cfg.title);
     upsertMeta("name", "twitter:description", cfg.description);
     upsertMeta("name", "twitter:image", DEFAULT_IMAGE);
-  }, [pathname]);
+}
 
+export default function RouteSEO() {
+  const { pathname } = useLocation();
+  useEffect(() => { applySeo(pathname); }, [pathname]);
   return null;
 }

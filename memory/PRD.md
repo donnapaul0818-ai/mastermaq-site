@@ -65,3 +65,8 @@ Admin: admin@mastermaq.com / mastermaq@2026 (Mongo local).
   google-site-verification se REACT_APP_GOOGLE_SITE_VERIFICATION estiver definido. /servicos/vrf-hisense -> /vrf-hisense.
   slug ar-condicionado-portatil sem acento. Seção ServiceSeoText (+250 palavras) em cada serviço. Footer com nav de marcas.
   Páginas de marca: seção de produtos com imagem abaixo da hero + FAQ com JSON-LD FAQPage.
+- 2026-11 (b): google75e0b63a0a2001cb.html em public/. hreflang removido. Blog pré-renderizado (PRELOAD em src/data/preload.js,
+  prerender busca /api/blog) + título/descrição por artigo (applySeo). Textos extras: Contato, Blog, artigos (SeoTextBlocks.js).
+  Agendar pela marca: SchedulingModal prop presetBrand pula a etapa Marca. PERFORMANCE: AuthContext usa flag localStorage
+  mm_session ('0' = não chama /auth/me); interceptor dispara 'auth:expired' quando refresh falha (para polling do portal).
+  Streams da Mi rodam via iterate_in_threadpool. Produção: backend tier_0 (50m CPU) — sugerir upgrade se persistir.

@@ -6,6 +6,7 @@ load_dotenv(ROOT_DIR / '.env')
 
 from fastapi import FastAPI, APIRouter, HTTPException, Request, Response, BackgroundTasks
 from starlette.middleware.cors import CORSMiddleware
+from starlette.concurrency import iterate_in_threadpool
 from motor.motor_asyncio import AsyncIOMotorClient
 from bson import ObjectId
 import os
@@ -1592,7 +1593,7 @@ async def chat_stream(payload: ChatStreamRequest, request: Request):
         full_text = ""
         try:
             try:
-                for delta in _primary_llm_stream(msgs, api_key):
+                async for delta in iterate_in_threadpool(_primary_llm_stream(msgs, api_key)):
                     full_text += delta
                     yield f"data: {_json.dumps({'type': 'delta', 'content': delta})}\n\n"
             except Exception as e:
@@ -1600,7 +1601,7 @@ async def chat_stream(payload: ChatStreamRequest, request: Request):
                     raise
                 logger.warning(f"[mi] universal key failed, falling back to Ollama: {e}")
             if not full_text:
-                for delta in _ollama_stream(msgs):
+                async for delta in iterate_in_threadpool(_ollama_stream(msgs)):
                     full_text += delta
                     yield f"data: {_json.dumps({'type': 'delta', 'content': delta})}\n\n"
             # persist assistant response

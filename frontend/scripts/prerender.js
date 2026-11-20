@@ -82,11 +82,24 @@ async function main() {
   const { getSeo, canonicalUrl, SITE_URL, DEFAULT_IMAGE } = require(path.join(SRC, 'components/RouteSEO.js'));
   const { SERVICES } = require(path.join(SRC, 'pages/ServicesPage.js'));
   const { BRAND_PAGES } = require(path.join(SRC, 'data/brandPages.js'));
+  const { PRELOAD } = require(path.join(SRC, 'data/preload.js'));
+  const api = process.env.REACT_APP_BACKEND_URL;
+  try {
+    const res = await fetch(`${api}/api/blog`, { signal: AbortSignal.timeout(15000) });
+    const list = await res.json();
+    if (Array.isArray(list)) {
+      PRELOAD.blog = list;
+      for (const a of list) PRELOAD.articles[a.slug] = a;
+    }
+  } catch (e) {
+    console.warn(`[prerender] blog fetch failed: ${e.message}`);
+  }
 
   const indexable = [
     '/', '/servicos', '/sobre', '/contato', '/blog', '/vrf-hisense',
     ...SERVICES.filter((s) => s.slug !== 'vrf-hisense').map((s) => `/servicos/${s.slug}`),
     ...BRAND_PAGES.map((b) => `/autorizada/${b.slug}`),
+    ...Object.keys(PRELOAD.articles).map((slug) => `/blog/${slug}`),
   ];
   const routes = [...indexable, '/login', '/cadastro'];
 

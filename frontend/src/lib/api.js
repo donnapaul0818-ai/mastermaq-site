@@ -65,6 +65,7 @@ API.interceptors.response.use(
       await refreshPromise;
       return API(config);
     } catch (e) {
+      window.dispatchEvent(new Event('auth:expired'));
       return Promise.reject(error);
     }
   }
