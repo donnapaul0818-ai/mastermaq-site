@@ -82,7 +82,7 @@ function matchWarrantyContact(brand) {
   return null;
 }
 
-export default function SchedulingModal({ open, onClose, equipment, presetBrand }) {
+export default function SchedulingModal({ open, onClose, equipment, presetBrand, products }) {
   const { user } = useAuth();
   // 'product' = seletor de produto; 0 marca; 1 serviço; 2 detalhes; 3 confirmação
   const [step, setStep] = useState(equipment ? 0 : 'product');
@@ -279,7 +279,7 @@ export default function SchedulingModal({ open, onClose, equipment, presetBrand 
             {/* Step Produto: seleção de produto */}
             {step === 'product' && !otherProductMode && (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3" data-testid="product-selection">
-                {MODAL_EQUIPMENT.map(eq => {
+                {(products || MODAL_EQUIPMENT).map(eq => {
                   const IC = ICON_MAP[eq.icon] || Snowflake;
                   return (
                     <button

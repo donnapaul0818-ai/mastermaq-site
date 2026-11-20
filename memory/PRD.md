@@ -70,3 +70,6 @@ Admin: admin@mastermaq.com / mastermaq@2026 (Mongo local).
   Agendar pela marca: SchedulingModal prop presetBrand pula a etapa Marca. PERFORMANCE: AuthContext usa flag localStorage
   mm_session ('0' = não chama /auth/me); interceptor dispara 'auth:expired' quando refresh falha (para polling do portal).
   Streams da Mi rodam via iterate_in_threadpool. Produção: backend tier_0 (50m CPU) — sugerir upgrade se persistir.
+- 2026-11 (c): Agendamento nas páginas de marca mostra só os produtos da marca (brandModalProducts + prop products no
+  SchedulingModal). Viking: + Refrigeradores e Adegas (images/marcas/viking-*.webp). .env: /api/.env = 404; /.env retorna o
+  index.html do SPA (Cloudflare), o arquivo real nunca é publicado.

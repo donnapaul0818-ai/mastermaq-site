@@ -122,7 +122,7 @@ export const BRAND_PAGES = [
     name: "Viking",
     label: "Autorizada Viking",
     logo: "/images/assets/viking-logo.png",
-    products: [{ name: "Cooktops e rangetops", img: "/images/cooktops/viking.png" }, { name: "Fornos", img: "/images/forno-eletrico/viking.png" }, { name: "Coifas", img: "/images/coifas/viking.png" }, { name: "Micro-ondas", img: "/images/microondas/viking.png" }, { name: "Lava-louças", img: "/images/lava-loucas/viking.png" }, { name: "Frigobar", img: "/images/frigobar/viking.png" }, { name: "Máquina de gelo", img: "/images/maquina-de-gelo/viking.png" }],
+    products: [{ name: "Refrigeradores", img: "/images/marcas/viking-refrigerador.webp" }, { name: "Adegas", img: "/images/marcas/viking-adega.webp" }, { name: "Cooktops e rangetops", img: "/images/cooktops/viking.png" }, { name: "Fornos", img: "/images/forno-eletrico/viking.png" }, { name: "Coifas", img: "/images/coifas/viking.png" }, { name: "Micro-ondas", img: "/images/microondas/viking.png" }, { name: "Lava-louças", img: "/images/lava-loucas/viking.png" }, { name: "Frigobar", img: "/images/frigobar/viking.png" }, { name: "Máquina de gelo", img: "/images/maquina-de-gelo/viking.png" }],
     intro: [
       "Atuamos no conserto de fogões, cooktops, rangetops, fornos, refrigeradores, adegas, coifas, lava-louças e churrasqueiras Viking em Belo Horizonte. Nosso atendimento é especializado e cuidadoso, com atenção à preservação das características originais de cada aparelho.",
       "A Viking é uma marca americana de padrão profissional, com equipamentos robustos e de alta potência. Queimadores de alto rendimento, fornos de convecção e refrigeração de embutir exigem técnicos experientes, ferramentas adequadas e reposição de peças originais.",
@@ -172,3 +172,10 @@ export const BRAND_PAGES = [
 ];
 
 export const findBrandPage = (slug) => BRAND_PAGES.find((b) => b.slug === slug);
+
+// Products of a brand in the scheduling-modal format (id from the image category when it is a known service).
+export const brandModalProducts = (b) => b.products.map((p) => {
+  const cat = p.img.split('/')[2];
+  const id = cat === 'marcas' || cat === 'vrf' ? p.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-') : cat;
+  return { id: cat === 'vrf' ? 'vrf-hisense' : id, name: p.name, image: p.img };
+});

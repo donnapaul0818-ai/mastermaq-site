@@ -5,7 +5,7 @@ import { ArrowRight, Phone, ShieldCheck, Wrench, Home as HomeIcon } from 'lucide
 import { BrandProducts, BrandFaq } from '@/components/BrandSections';
 import { Button } from '@/components/ui/button';
 import SchedulingModal from '@/components/SchedulingModal';
-import { BRAND_PAGES, findBrandPage } from '@/data/brandPages';
+import { BRAND_PAGES, findBrandPage, brandModalProducts } from '@/data/brandPages';
 
 const NEIGHBORHOODS = "Savassi, Lourdes, Funcionários, Belvedere, Sion, Mangabeiras, Buritis, Cidade Nova, Renascença, Pampulha, Castelo, Santa Tereza, Floresta, Serra, Anchieta e Gutierrez";
 const METRO = "Nova Lima, Contagem, Betim, Lagoa Santa, Sabará, Santa Luzia, Vespasiano e Ribeirão das Neves";
@@ -235,7 +235,7 @@ export default function BrandPage() {
       </article>
       <FinalCta b={b} onCta={open} />
       <OtherBrands current={b.slug} />
-      <SchedulingModal open={modalOpen} onClose={() => setModalOpen(false)} presetBrand={b.name} />
+      <SchedulingModal open={modalOpen} onClose={() => setModalOpen(false)} presetBrand={b.name} products={brandModalProducts(b)} />
     </div>
   );
 }
