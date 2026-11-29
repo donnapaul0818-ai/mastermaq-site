@@ -39,19 +39,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50" data-testid="header">
-      {/* Christmas Garland */}
-      <div
-        className="relative w-full h-[38px] sm:h-[48px]
-        overflow-hidden bg-white pointer-events-none"
-        aria-hidden="true"
-      >
-        <img
-          src="/images/assets/natal-guirlanda.png"
-          alt=""
-          className="absolute inset-0 w-full h-full
-          object-cover object-top"
-        />
-</div>
+      
       {/* Top info bar */}
       <div className={`bg-slate-50 border-b border-slate-100 transition-all duration-300 ${scrolled ? 'h-0 overflow-hidden opacity-0' : 'h-auto opacity-100'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
